@@ -1,21 +1,682 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description"
-        content="Tra cứu tình trạng tiếp nhận và giải quyết kiến nghị cử tri Phường 1 Bảo Lộc">
-  <title>Tra cứu kiến nghị cử tri - Phường 1 Bảo Lộc</title>
-  <link rel="stylesheet" href="assets/css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123e32">
+<title>Tra cứu kiến nghị cử tri | Phường 1 Bảo Lộc</title>
+
+<style>
+:root {
+  --green: #174b3b;
+  --green-dark: #10372d;
+  --green-light: #eaf3ed;
+  --mint: #42a889;
+  --gold: #c69a48;
+  --gold-light: #f7f0df;
+  --ink: #263a32;
+  --muted: #74827b;
+  --line: #e5ebe6;
+  --paper: #f5f8f5;
+  --white: #ffffff;
+  --red: #bd5651;
+  --blue: #477ba8;
+  --shadow: 0 12px 35px rgba(25,65,48,.07);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.55;
+}
+
+button, input, select { font: inherit; }
+
+button { cursor: pointer; }
+
+.container {
+  width: min(1200px, 93%);
+  margin: auto;
+}
+
+/* HEADER */
+
+.topbar {
+  background: var(--green-dark);
+  color: white;
+  font-size: 12px;
+  padding: 8px 0;
+}
+
+.topbar-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.header {
+  background: linear-gradient(115deg, #10392e, #1b5b45);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.header::after {
+  content: "";
+  position: absolute;
+  width: 460px;
+  height: 460px;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 50%;
+  right: -100px;
+  top: -250px;
+  box-shadow: 0 0 0 45px rgba(255,255,255,.025),
+              0 0 0 90px rgba(255,255,255,.02);
+}
+
+.header-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 27px 0;
+}
+
+.emblem {
+  width: 66px;
+  height: 66px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #f1d38d;
+  font-size: 23px;
+  font-weight: 800;
+  flex-shrink: 0;
+  background: rgba(255,255,255,.06);
+}
+
+.header h1 {
+  font-size: 17px;
+  letter-spacing: 1.5px;
+  margin: 0 0 3px;
+  font-weight: 700;
+}
+
+.header .subtitle {
+  color: #d4e6da;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.hero {
+  padding: 30px 0 26px;
+  text-align: center;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+}
+
+.hero h2 {
+  font-size: clamp(25px, 4vw, 36px);
+  line-height: 1.2;
+  color: var(--green);
+  margin: 9px 0;
+  letter-spacing: -.7px;
+}
+
+.hero p {
+  color: var(--muted);
+  margin: 0;
+  font-size: 14px;
+}
+
+/* SECTION */
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 17px;
+}
+
+.section-heading h3 {
+  margin: 0;
+  font-size: 17px;
+  color: var(--green);
+}
+
+.section-heading p {
+  margin: 3px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.section-tag {
+  background: var(--green-light);
+  color: var(--green);
+  border-radius: 30px;
+  padding: 6px 12px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* STAT CARDS */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.stat-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 19px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+  min-height: 124px;
+}
+
+.stat-card::after {
+  content: "";
+  position: absolute;
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  right: -26px;
+  bottom: -35px;
+  background: var(--accent-bg, #eaf3ed);
+}
+
+.stat-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stat-label {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.stat-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-size: 17px;
+}
+
+.stat-value {
+  font-size: 31px;
+  line-height: 1.2;
+  font-weight: 800;
+  color: var(--accent);
+  margin-top: 11px;
+}
+
+.stat-note {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+/* DASHBOARD */
+
+.dashboard {
+  margin-top: 31px;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: 16px;
+}
+
+.panel {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+
+.panel-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.panel-title h4 {
+  margin: 0;
+  color: var(--green);
+  font-size: 14px;
+}
+
+.panel-title p {
+  color: var(--muted);
+  font-size: 11px;
+  margin: 3px 0 0;
+}
+
+.chart-wrap {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  min-height: 205px;
+}
+
+.donut {
+  width: 176px;
+  height: 176px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  position: relative;
+  background: conic-gradient(
+    #2f916e 0% 40%,
+    #d1a54d 40% 70%,
+    #bd6560 70% 85%,
+    #7199bd 85% 100%
+  );
+}
+
+.donut::after {
+  content: "";
+  position: absolute;
+  inset: 29px;
+  border-radius: 50%;
+  background: white;
+}
+
+.donut-center {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.donut-center strong {
+  font-size: 28px;
+  color: var(--green);
+}
+
+.donut-center span {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.legend {
+  flex: 1;
+  display: grid;
+  gap: 12px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.legend-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.legend-item strong { color: var(--ink); }
+
+/* BAR CHART */
+
+.bar-chart {
+  display: grid;
+  gap: 16px;
+  padding: 8px 0;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 105px 1fr 35px;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.bar-label {
+  color: var(--muted);
+}
+
+.bar-track {
+  background: #edf1ee;
+  height: 11px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  width: 0;
+  border-radius: 20px;
+  transition: width .6s ease;
+  background: linear-gradient(90deg, #1d634b, #56aa87);
+}
+
+.bar-number {
+  font-weight: 700;
+  text-align: right;
+}
+
+/* SEARCH */
+
+.search-section {
+  margin-top: 32px;
+  background: linear-gradient(120deg, #174b3b, #22664d);
+  padding: 25px;
+  border-radius: 16px;
+  color: white;
+  box-shadow: 0 14px 35px rgba(23,75,59,.14);
+}
+
+.search-section .section-heading h3 {
+  color: white;
+}
+
+.search-section .section-heading p {
+  color: #d2e4d9;
+}
+
+.search-form {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr auto;
+  gap: 10px;
+}
+
+.search-form input,
+.search-form select {
+  width: 100%;
+  min-width: 0;
+  padding: 13px 14px;
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 9px;
+  background: white;
+  color: var(--ink);
+  outline: none;
+  font-size: 13px;
+}
+
+.search-form input:focus,
+.search-form select:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(198,154,72,.2);
+}
+
+.search-btn {
+  border: 0;
+  border-radius: 9px;
+  padding: 0 21px;
+  color: var(--green-dark);
+  background: #e8c879;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.search-btn:hover { background: #f3d995; }
+
+/* LIST */
+
+.list-section {
+  margin-top: 30px;
+}
+
+.list-tools {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.petition-list {
+  display: grid;
+  gap: 13px;
+}
+
+.petition-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 19px 21px;
+  transition: .2s;
+  box-shadow: 0 5px 18px rgba(20,55,40,.035);
+}
+
+.petition-card:hover {
+  border-color: #b4cfc0;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.petition-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.petition-code {
+  color: var(--green);
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: .4px;
+}
+
+.status {
+  border-radius: 30px;
+  padding: 5px 11px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.status.done {
+  background: #e4f4eb;
+  color: #238254;
+}
+
+.status.processing {
+  background: #fff2d9;
+  color: #a7751b;
+}
+
+.status.pending {
+  background: #fbe9e7;
+  color: #ad514b;
+}
+
+.status.partial {
+  background: #e9eff9;
+  color: #4b6f9f;
+}
+
+.petition-content {
+  color: #52635a;
+  font-size: 13px;
+  margin: 12px 0;
+}
+
+.petition-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.result-box {
+  margin-top: 13px;
+  padding: 11px 13px;
+  background: #f4f8f4;
+  border-left: 3px solid var(--mint);
+  border-radius: 0 8px 8px 0;
+  font-size: 12px;
+  color: #52635a;
+}
+
+.result-box strong {
+  color: var(--green);
+}
+
+.empty {
+  background: white;
+  border: 1px dashed var(--line);
+  padding: 35px;
+  text-align: center;
+  border-radius: 12px;
+  color: var(--muted);
+}
+
+/* REPORT TABLE */
+
+.report-section {
+  margin-top: 30px;
+  margin-bottom: 35px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+  box-shadow: var(--shadow);
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 640px;
+  font-size: 12px;
+}
+
+th {
+  background: #edf4ef;
+  color: var(--green);
+  font-weight: 800;
+  text-align: left;
+  padding: 13px 15px;
+}
+
+td {
+  padding: 13px 15px;
+  border-top: 1px solid var(--line);
+}
+
+td.number {
+  text-align: center;
+  font-weight: 700;
+}
+
+tr:hover td { background: #fafcf9; }
+
+.footer {
+  background: var(--green-dark);
+  color: white;
+  padding: 25px 0;
+  text-align: center;
+}
+
+.footer strong {
+  letter-spacing: 1px;
+  font-size: 13px;
+}
+
+.footer p {
+  color: #c6d9ce;
+  font-size: 11px;
+  margin: 5px 0 0;
+}
+
+.disclaimer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 10px;
+  padding: 12px;
+}
+
+@media(max-width: 850px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .dashboard-grid { grid-template-columns: 1fr; }
+  .search-form { grid-template-columns: 1fr 1fr; }
+  .search-form input { grid-column: 1 / -1; }
+  .search-btn { padding: 13px; }
+}
+
+@media(max-width: 520px) {
+  .header-inner { padding: 20px 0; }
+  .emblem { width: 52px; height: 52px; font-size: 18px; }
+  .header h1 { font-size: 14px; }
+  .header .subtitle { font-size: 9px; letter-spacing: 1px; }
+  .hero { padding: 25px 0; }
+  .stats-grid { gap: 9px; }
+  .stat-card { padding: 14px; min-height: 112px; }
+  .stat-value { font-size: 26px; }
+  .chart-wrap { flex-direction: column; }
+  .legend { width: 100%; }
+  .search-form { grid-template-columns: 1fr; }
+  .search-form input { grid-column: auto; }
+  .search-section { padding: 19px 15px; }
+  .petition-card { padding: 16px; }
+  .bar-row { grid-template-columns: 90px 1fr 28px; }
+}
+</style>
 </head>
+
 <body>
 
+<div class="topbar">
+  <div class="container topbar-inner">
+    <span>ỦY BAN NHÂN DÂN PHƯỜNG 1 BẢO LỘC</span>
+    <span>ĐOÀN KẾT · KỶ CƯƠNG · DÂN CHỦ · PHÁT TRIỂN</span>
+  </div>
+</div>
+
 <header class="header">
-  <div class="container brand">
-    <div class="logo">P1</div>
+  <div class="container header-inner">
+    <div class="emblem">P1</div>
     <div>
       <h1>PHƯỜNG 1 BẢO LỘC</h1>
-      <p>HỆ THỐNG TRA CỨU KIẾN NGHỊ CỬ TRI</p>
+      <div class="subtitle">CỔNG THÔNG TIN TRA CỨU KIẾN NGHỊ CỬ TRI</div>
     </div>
   </div>
 </header>
@@ -23,42 +684,123 @@
 <main class="container">
 
   <section class="hero">
-    <h2>CÔNG KHAI, MINH BẠCH</h2>
-    <p>
-      Tra cứu tình trạng tiếp nhận, xử lý và kết quả
-      giải quyết kiến nghị trên địa bàn Phường 1 Bảo Lộc.
-    </p>
+    <div class="eyebrow">Công khai · Minh bạch · Trách nhiệm</div>
+    <h2>TRA CỨU KIẾN NGHỊ CỦA CỬ TRI</h2>
+    <p>Thông tin tình trạng tiếp nhận và xử lý kiến nghị trên địa bàn Phường 1 Bảo Lộc</p>
   </section>
 
-  <section class="statistics">
-    <div class="stat-card">
-      <strong id="total">0</strong>
-      <span>Tổng kiến nghị</span>
+  <!-- DASHBOARD TỔNG QUAN -->
+
+  <section>
+    <div class="section-heading">
+      <div>
+        <h3>TỔNG QUAN KẾT QUẢ GIẢI QUYẾT</h3>
+        <p>Tổng hợp tình hình kiến nghị được phép công khai</p>
+      </div>
+      <span class="section-tag">DASHBOARD</span>
     </div>
-    <div class="stat-card">
-      <strong id="resolved">0</strong>
-      <span>Đã giải quyết</span>
-    </div>
-    <div class="stat-card">
-      <strong id="processing">0</strong>
-      <span>Đang xử lý</span>
-    </div>
-    <div class="stat-card">
-      <strong id="pending">0</strong>
-      <span>Chưa có phản hồi</span>
+
+    <div class="stats-grid">
+      <div class="stat-card" style="--accent:#246b4e;--accent-bg:#e5f2e9">
+        <div class="stat-top">
+          <span class="stat-label">Tổng kiến nghị công khai</span>
+          <span class="stat-icon">▤</span>
+        </div>
+        <div class="stat-value" id="total">--</div>
+        <div class="stat-note">Tổng số bản ghi được duyệt</div>
+      </div>
+
+      <div class="stat-card" style="--accent:#23845c;--accent-bg:#e3f4e9">
+        <div class="stat-top">
+          <span class="stat-label">Đã giải quyết</span>
+          <span class="stat-icon">✓</span>
+        </div>
+        <div class="stat-value" id="resolved">--</div>
+        <div class="stat-note" id="resolvedRate">Kết quả giải quyết</div>
+      </div>
+
+      <div class="stat-card" style="--accent:#b48431;--accent-bg:#fbf2df">
+        <div class="stat-top">
+          <span class="stat-label">Đang xử lý</span>
+          <span class="stat-icon">◷</span>
+        </div>
+        <div class="stat-value" id="processing">--</div>
+        <div class="stat-note">Đang được xem xét, xử lý</div>
+      </div>
+
+      <div class="stat-card" style="--accent:#b6534d;--accent-bg:#faeae8">
+        <div class="stat-top">
+          <span class="stat-label">Chưa giải quyết dứt điểm</span>
+          <span class="stat-icon">!</span>
+        </div>
+        <div class="stat-value" id="unfinished">--</div>
+        <div class="stat-note">Chưa có kết quả cuối cùng</div>
+      </div>
     </div>
   </section>
+
+  <!-- BIỂU ĐỒ DASHBOARD -->
+
+  <section class="dashboard">
+    <div class="section-heading">
+      <div>
+        <h3>PHÂN TÍCH VÀ THỐNG KÊ</h3>
+        <p>Biểu đồ tổng hợp theo tình trạng và lĩnh vực kiến nghị</p>
+      </div>
+      <span class="section-tag">BÁO CÁO TRỰC QUAN</span>
+    </div>
+
+    <div class="dashboard-grid">
+
+      <div class="panel">
+        <div class="panel-title">
+          <div>
+            <h4>CƠ CẤU TÌNH TRẠNG XỬ LÝ</h4>
+            <p>Tỷ trọng kiến nghị theo kết quả công khai</p>
+          </div>
+        </div>
+
+        <div class="chart-wrap">
+          <div class="donut" id="donut">
+            <div class="donut-center">
+              <strong id="donutTotal">--</strong>
+              <span>KIẾN NGHỊ</span>
+            </div>
+          </div>
+
+          <div class="legend" id="statusLegend"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">
+          <div>
+            <h4>THỐNG KÊ THEO LĨNH VỰC</h4>
+            <p>Số lượng kiến nghị được công khai</p>
+          </div>
+        </div>
+
+        <div class="bar-chart" id="fieldChart"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TRA CỨU -->
 
   <section class="search-section">
-    <h2>TRA CỨU KIẾN NGHỊ</h2>
+    <div class="section-heading">
+      <div>
+        <h3>TRA CỨU KIẾN NGHỊ</h3>
+        <p>Tìm kiếm thông tin theo mã kiến nghị, lĩnh vực hoặc tình trạng</p>
+      </div>
+      <span style="color:#e9d08d;font-size:20px">⌕</span>
+    </div>
 
-    <input
-      id="keyword"
-      type="search"
-      placeholder="Nhập mã kiến nghị hoặc từ khóa..."
-    >
+    <div class="search-form">
+      <input id="keyword" type="search"
+        placeholder="Nhập mã kiến nghị hoặc từ khóa nội dung...">
 
-    <div class="filters">
       <select id="fieldFilter">
         <option value="">Tất cả lĩnh vực</option>
       </select>
@@ -66,29 +808,368 @@
       <select id="statusFilter">
         <option value="">Tất cả tình trạng</option>
       </select>
+
+      <button class="search-btn" onclick="renderPetitions()">TRA CỨU</button>
     </div>
   </section>
 
-  <section class="result-section">
-    <h2>KẾT QUẢ TRA CỨU</h2>
-    <div id="results"></div>
-    <p id="emptyMessage" hidden>Không tìm thấy kiến nghị phù hợp.</p>
+  <!-- DANH SÁCH KIẾN NGHỊ -->
+
+  <section class="list-section">
+    <div class="section-heading">
+      <div>
+        <h3>DANH SÁCH KIẾN NGHỊ</h3>
+        <p>Thông tin nội dung và kết quả xử lý đã được duyệt công khai</p>
+      </div>
+      <div class="list-tools" id="resultCount"></div>
+    </div>
+
+    <div class="petition-list" id="petitionList"></div>
+    <div class="empty" id="emptyMessage" hidden>
+      Không tìm thấy kiến nghị phù hợp với thông tin tra cứu.
+    </div>
   </section>
 
-  <p class="updated" id="lastUpdated"></p>
+  <!-- BẢNG BÁO CÁO -->
+
+  <section class="report-section">
+    <div class="section-heading">
+      <div>
+        <h3>BẢNG TỔNG HỢP KẾT QUẢ</h3>
+        <p>Số liệu thống kê theo tình trạng giải quyết kiến nghị</p>
+      </div>
+      <span class="section-tag">BÁO CÁO</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>STT</th>
+            <th>Tình trạng kiến nghị</th>
+            <th>Số lượng</th>
+            <th>Tỷ lệ (%)</th>
+          </tr>
+        </thead>
+        <tbody id="reportTable"></tbody>
+        <tfoot>
+          <tr style="background:#edf4ef;font-weight:800">
+            <td colspan="2">TỔNG CỘNG</td>
+            <td class="number" id="reportTotal">0</td>
+            <td class="number">100%</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </section>
+
+  <div class="disclaimer">
+    Dữ liệu trên hệ thống chỉ phản ánh các thông tin đã được rà soát và duyệt công khai.
+    Thông tin minh họa không phải dữ liệu thực tế.
+  </div>
 
 </main>
 
-<footer>
+<footer class="footer">
   <div class="container">
-    <p>UBND PHƯỜNG 1 BẢO LỘC</p>
-    <p>Hệ thống tra cứu kiến nghị cử tri</p>
+    <strong>ỦY BAN NHÂN DÂN PHƯỜNG 1 BẢO LỘC</strong>
+    <p>Hệ thống tra cứu kiến nghị của cử tri</p>
+    <p>Đoàn kết – Kỷ cương – Dân chủ – Sáng tạo – Phát triển</p>
   </div>
 </footer>
 
-<script src="assets/js/config.js"></script>
-<script src="assets/js/data-service.js"></script>
-<script src="assets/js/app.js"></script>
+<script>
 
+/*
+=====================================================
+CẤU HÌNH DỮ LIỆU
+Khi vận hành chính thức, thay dữ liệu mẫu bằng dữ liệu
+JSON công khai hoặc API từ máy chủ.
+=====================================================
+*/
+
+const PETITIONS = [
+  {
+    code: "KNCT-2026-001",
+    status: "Đã giải quyết",
+    field: "Giao thông, hạ tầng kỹ thuật",
+    content: "Kiến nghị kiểm tra, khắc phục tình trạng hư hỏng tuyến đường tại khu vực...",
+    updated: "--/--/----",
+    result: "Đã hoàn thành nội dung xử lý theo thông tin được công khai."
+  },
+  {
+    code: "KNCT-2026-002",
+    status: "Đang xử lý",
+    field: "Đất đai, quy hoạch",
+    content: "Kiến nghị rà soát thông tin quy hoạch tại khu vực...",
+    updated: "--/--/----",
+    result: "Đang được cơ quan có thẩm quyền xem xét, xử lý."
+  },
+  {
+    code: "KNCT-2026-003",
+    status: "Chưa giải quyết dứt điểm",
+    field: "Môi trường",
+    content: "Kiến nghị kiểm tra tình trạng thoát nước và vệ sinh môi trường...",
+    updated: "--/--/----",
+    result: "Đã có phản hồi bước đầu, tiếp tục theo dõi kết quả xử lý."
+  },
+  {
+    code: "KNCT-2026-004",
+    status: "Đã giải quyết",
+    field: "Giao thông, hạ tầng kỹ thuật",
+    content: "Kiến nghị kiểm tra hệ thống chiếu sáng tại tuyến đường dân cư...",
+    updated: "--/--/----",
+    result: "Đã hoàn thành việc kiểm tra và xử lý theo nội dung được duyệt."
+  },
+  {
+    code: "KNCT-2026-005",
+    status: "Đang xử lý",
+    field: "Đất đai, quy hoạch",
+    content: "Kiến nghị cung cấp thông tin về việc rà soát hồ sơ quy hoạch...",
+    updated: "--/--/----",
+    result: "Đang được cơ quan có thẩm quyền xem xét, xử lý."
+  },
+  {
+    code: "KNCT-2026-006",
+    status: "Chưa giải quyết dứt điểm",
+    field: "Chính sách, xã hội",
+    content: "Kiến nghị xem xét việc thực hiện chế độ, chính sách theo quy định...",
+    updated: "--/--/----",
+    result: "Đang tiếp tục rà soát, làm rõ các nội dung có liên quan."
+  }
+];
+
+const COLORS = {
+  "Đã giải quyết": "#2f916e",
+  "Đang xử lý": "#d1a54d",
+  "Chưa giải quyết dứt điểm": "#bd6560",
+  "Đã chuyển cơ quan có thẩm quyền": "#7199bd"
+};
+
+const STATUS_CLASS = {
+  "Đã giải quyết": "done",
+  "Đang xử lý": "processing",
+  "Chưa giải quyết dứt điểm": "pending",
+  "Đã chuyển cơ quan có thẩm quyền": "partial"
+};
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[c]);
+}
+
+function getStatusCounts(data) {
+  const counts = {};
+
+  Object.keys(COLORS).forEach(status => {
+    counts[status] = data.filter(
+      p => p.status === status
+    ).length;
+  });
+
+  return counts;
+}
+
+function updateDashboard() {
+  const total = PETITIONS.length;
+  const counts = getStatusCounts(PETITIONS);
+
+  const resolved = counts["Đã giải quyết"];
+  const processing = counts["Đang xử lý"];
+
+  const unfinished =
+    counts["Chưa giải quyết dứt điểm"] +
+    counts["Đã chuyển cơ quan có thẩm quyền"];
+
+  document.getElementById("total").textContent = total;
+  document.getElementById("resolved").textContent = resolved;
+  document.getElementById("processing").textContent = processing;
+  document.getElementById("unfinished").textContent = unfinished;
+
+  const rate = total ? (resolved / total * 100).toFixed(1) : 0;
+
+  document.getElementById("resolvedRate").textContent =
+    `Chiếm ${rate}% tổng kiến nghị`;
+
+  document.getElementById("donutTotal").textContent = total;
+
+  let current = 0;
+  const segments = [];
+
+  Object.keys(COLORS).forEach(status => {
+    const count = counts[status];
+    const percent = total ? count / total * 100 : 0;
+    const start = current;
+    current += percent;
+
+    segments.push(
+      `${COLORS[status]} ${start}% ${current}%`
+    );
+  });
+
+  document.getElementById("donut").style.background =
+    total
+      ? `conic-gradient(${segments.join(",")})`
+      : "#e8eeea";
+
+  const legend = document.getElementById("statusLegend");
+
+  legend.innerHTML = Object.keys(COLORS)
+    .filter(status => counts[status] > 0)
+    .map(status => {
+      const percent = total
+        ? (counts[status] / total * 100).toFixed(1)
+        : 0;
+
+      return `
+        <div class="legend-item">
+          <span class="legend-name">
+            <span class="dot" style="background:${COLORS[status]}"></span>
+            ${escapeHTML(status)}
+          </span>
+          <strong>${counts[status]} (${percent}%)</strong>
+        </div>
+      `;
+    }).join("");
+
+  // Biểu đồ lĩnh vực
+
+  const fields = {};
+
+  PETITIONS.forEach(p => {
+    fields[p.field] = (fields[p.field] || 0) + 1;
+  });
+
+  const max = Math.max(1, ...Object.values(fields));
+
+  document.getElementById("fieldChart").innerHTML =
+    Object.entries(fields)
+      .sort((a,b) => b[1] - a[1])
+      .map(([name,count]) => `
+        <div class="bar-row">
+          <span class="bar-label">${escapeHTML(name)}</span>
+          <div class="bar-track">
+            <div class="bar-fill"
+              style="width:${count/max*100}%"></div>
+          </div>
+          <span class="bar-number">${count}</span>
+        </div>
+      `).join("");
+
+  // Bảng báo cáo
+
+  document.getElementById("reportTable").innerHTML =
+    Object.keys(COLORS).map((status,index) => {
+      const count = counts[status];
+      const percent = total
+        ? (count / total * 100).toFixed(1)
+        : 0;
+
+      return `
+        <tr>
+          <td>${index + 1}</td>
+          <td>${escapeHTML(status)}</td>
+          <td class="number">${count}</td>
+          <td class="number">${percent}%</td>
+        </tr>
+      `;
+    }).join("");
+
+  document.getElementById("reportTotal").textContent = total;
+}
+
+function renderPetitions() {
+  const keyword = document.getElementById("keyword")
+    .value.trim().toLowerCase();
+
+  const field = document.getElementById("fieldFilter").value;
+  const status = document.getElementById("statusFilter").value;
+
+  const filtered = PETITIONS.filter(p => {
+    const searchable = [
+      p.code,
+      p.field,
+      p.content,
+      p.result
+    ].join(" ").toLowerCase();
+
+    return (
+      (!keyword || searchable.includes(keyword)) &&
+      (!field || p.field === field) &&
+      (!status || p.status === status)
+    );
+  });
+
+  const list = document.getElementById("petitionList");
+
+  document.getElementById("resultCount").textContent =
+    `Hiển thị ${filtered.length} / ${PETITIONS.length} kiến nghị`;
+
+  list.innerHTML = filtered.map(p => `
+    <article class="petition-card">
+      <div class="petition-head">
+        <span class="petition-code">${escapeHTML(p.code)}</span>
+        <span class="status ${STATUS_CLASS[p.status] || ""}">
+          ${escapeHTML(p.status)}
+        </span>
+      </div>
+
+      <div class="petition-content">
+        <strong>Lĩnh vực:</strong> ${escapeHTML(p.field)}
+        <br><br>
+        <strong>Nội dung:</strong> ${escapeHTML(p.content)}
+      </div>
+
+      <div class="petition-meta">
+        <span>◷ Ngày cập nhật: ${escapeHTML(p.updated)}</span>
+      </div>
+
+      <div class="result-box">
+        <strong>Kết quả:</strong>
+        ${escapeHTML(p.result)}
+      </div>
+    </article>
+  `).join("");
+
+  document.getElementById("emptyMessage").hidden =
+    filtered.length !== 0;
+}
+
+function initializeFilters() {
+  const fields = [...new Set(PETITIONS.map(p => p.field))];
+  const statuses = [...new Set(PETITIONS.map(p => p.status))];
+
+  document.getElementById("fieldFilter").innerHTML =
+    '<option value="">Tất cả lĩnh vực</option>' +
+    fields.map(field =>
+      `<option value="${escapeHTML(field)}">${escapeHTML(field)}</option>`
+    ).join("");
+
+  document.getElementById("statusFilter").innerHTML =
+    '<option value="">Tất cả tình trạng</option>' +
+    statuses.map(status =>
+      `<option value="${escapeHTML(status)}">${escapeHTML(status)}</option>`
+    ).join("");
+}
+
+document.getElementById("keyword")
+  .addEventListener("input", renderPetitions);
+
+document.getElementById("fieldFilter")
+  .addEventListener("change", renderPetitions);
+
+document.getElementById("statusFilter")
+  .addEventListener("change", renderPetitions);
+
+initializeFilters();
+updateDashboard();
+renderPetitions();
+
+</script>
 </body>
 </html>
