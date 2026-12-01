@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+        content="Tra cứu tình trạng tiếp nhận và giải quyết kiến nghị cử tri Phường 1 Bảo Lộc">
+  <title>Tra cứu kiến nghị cử tri - Phường 1 Bảo Lộc</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="container brand">
+    <div class="logo">P1</div>
+    <div>
+      <h1>PHƯỜNG 1 BẢO LỘC</h1>
+      <p>HỆ THỐNG TRA CỨU KIẾN NGHỊ CỬ TRI</p>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <h2>CÔNG KHAI, MINH BẠCH</h2>
+    <p>
+      Tra cứu tình trạng tiếp nhận, xử lý và kết quả
+      giải quyết kiến nghị trên địa bàn Phường 1 Bảo Lộc.
+    </p>
+  </section>
+
+  <section class="statistics">
+    <div class="stat-card">
+      <strong id="total">0</strong>
+      <span>Tổng kiến nghị</span>
+    </div>
+    <div class="stat-card">
+      <strong id="resolved">0</strong>
+      <span>Đã giải quyết</span>
+    </div>
+    <div class="stat-card">
+      <strong id="processing">0</strong>
+      <span>Đang xử lý</span>
+    </div>
+    <div class="stat-card">
+      <strong id="pending">0</strong>
+      <span>Chưa có phản hồi</span>
+    </div>
+  </section>
+
+  <section class="search-section">
+    <h2>TRA CỨU KIẾN NGHỊ</h2>
+
+    <input
+      id="keyword"
+      type="search"
+      placeholder="Nhập mã kiến nghị hoặc từ khóa..."
+    >
+
+    <div class="filters">
+      <select id="fieldFilter">
+        <option value="">Tất cả lĩnh vực</option>
+      </select>
+
+      <select id="statusFilter">
+        <option value="">Tất cả tình trạng</option>
+      </select>
+    </div>
+  </section>
+
+  <section class="result-section">
+    <h2>KẾT QUẢ TRA CỨU</h2>
+    <div id="results"></div>
+    <p id="emptyMessage" hidden>Không tìm thấy kiến nghị phù hợp.</p>
+  </section>
+
+  <p class="updated" id="lastUpdated"></p>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p>UBND PHƯỜNG 1 BẢO LỘC</p>
+    <p>Hệ thống tra cứu kiến nghị cử tri</p>
+  </div>
+</footer>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/data-service.js"></script>
+<script src="assets/js/app.js"></script>
+
+</body>
+</html>
